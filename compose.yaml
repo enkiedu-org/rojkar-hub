@@ -1,0 +1,22 @@
+# Rojkar hub with Docker Compose, Portainer stacks, or TrueNAS SCALE (Apps > Discover Apps > ⋮ > Install via YAML).
+services:
+  rojkar-hub:
+    image: ghcr.io/enkiedu-org/rojkar-hub@sha256:01f31af7a9a7b6f83e75d262b7c89a8456fa71fabcd68b0e28d5f7a7ffaa5e9c
+    container_name: rojkar-hub
+    restart: unless-stopped
+    environment:
+      ROJKAR_HUB_BEHIND_PROXY: "true"
+      ROJKAR_HUB_ADMIN_LISTEN: ":4541"
+      # The address your reverse proxy serves; it makes invitations links that open the app.
+      ROJKAR_HUB_PUBLIC_URL: "https://rojkar.example.org"
+    ports:
+      - "4540:4540" # the sync, for your reverse proxy
+      - "127.0.0.1:4541:4541" # the admin page: this server only, never through the proxy
+    volumes:
+      - rojkar-hub-data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 150m
+volumes:
+  rojkar-hub-data:

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>rojkar-hub</Name>
+  <Repository>ghcr.io/enkiedu-org/rojkar-hub@sha256:01f31af7a9a7b6f83e75d262b7c89a8456fa71fabcd68b0e28d5f7a7ffaa5e9c</Repository>
+  <Registry>https://github.com/enkiedu-org/rojkar-hub/pkgs/container/rojkar-hub</Registry>
+  <Network>bridge</Network>
+  <Support>https://github.com/enkiedu-org/rojkar-hub/issues</Support>
+  <Project>https://github.com/enkiedu-org/rojkar-hub</Project>
+  <Overview>Keeps the Rojkar apps of you, your family or your team in step and lets you share projects. Everything is encrypted on the devices; the hub cannot read any task or name. Needs a reverse proxy with an https address for the sync port. The admin page must never be reachable from the internet.</Overview>
+  <Category>Productivity:</Category>
+  <Icon>https://raw.githubusercontent.com/enkiedu-org/rojkar-hub/main/rojkar-hub.png</Icon>
+  <ExtraParams>--read-only --cap-drop ALL --security-opt no-new-privileges --memory 150m</ExtraParams>
+  <Config Name="Sync port" Target="4540" Default="4540" Mode="tcp" Description="The port your reverse proxy forwards to" Type="Port" Display="always" Required="true" Mask="false">4540</Config>
+  <Config Name="Admin port" Target="4541" Default="127.0.0.1:4541" Mode="tcp" Description="Admin page: this server only (ssh -L 4541:localhost:4541 root@tower). Never forward it to the internet" Type="Port" Display="always" Required="true" Mask="false">127.0.0.1:4541</Config>
+  <Config Name="Address" Target="ROJKAR_HUB_PUBLIC_URL" Default="" Mode="" Description="The https address of the sync, e.g. https://rojkar.example.org" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Behind a proxy" Target="ROJKAR_HUB_BEHIND_PROXY" Default="true" Mode="" Description="The reverse proxy serves https" Type="Variable" Display="advanced" Required="true" Mask="false">true</Config>
+  <Config Name="Admin page" Target="ROJKAR_HUB_ADMIN_LISTEN" Default=":4541" Mode="" Description="Empty: no admin page" Type="Variable" Display="advanced" Required="false" Mask="false">:4541</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/rojkar-hub" Mode="rw" Description="The encrypted data. The folder must belong to user 65532 (chown 65532 /mnt/user/appdata/rojkar-hub)" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/rojkar-hub</Config>
+</Container>
